@@ -1,0 +1,46 @@
+<div class="container vh-100 d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 420px; width: 100%; border-radius: 16px;">
+    
+    <!-- Title -->
+    <h2 class="text-center mb-4 text-primary fw-bold">
+      <i class="bi bi-box-arrow-in-right me-2"></i> Login
+    </h2>
+
+    <!-- Error Message -->
+    {{#if userloginErr}}
+      <div class="alert alert-danger text-center py-2 rounded-pill">
+        {{userloginErr}}
+      </div>
+    {{/if}}
+
+    <!-- Login Form -->
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+      
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email Address</label>
+        <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+        <div class="invalid-feedback">Please enter a valid email.</div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control form-control-lg" id="password" name="password" required>
+        <div class="invalid-feedback">Password is required.</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="/signup" class="text-decoration-none">Create an account</a>
+        <a href="#" class="text-decoration-none text-muted">Forgot Password?</a>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+      </button>
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold text-primary" href="/">E-Kart</a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link {{#if activeProducts}}active fw-semibold{{/if}}" href="/">Products</a>
+          </li>
+
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="/cart">
+              Cart
+              <span class="badge rounded-pill bg-warning text-dark ms-1" id="cart-count">
+                {{cartCount}}
+              </span>
+            </a>
+          </li>
+
+          {{#if user}}
+          <li class="nav-item">
+            <a class="nav-link" href="/orders">Orders</a>
+          </li>
+          {{/if}}
+        </ul>
+
+        <!-- Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+            {{#if user}}
+              {{user.name}}
+            {{else}}
+              Account
+            {{/if}}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownMenuButton">
+            {{#if user}}
+              <li><a class="dropdown-item" href="/logout">Logout</a></li>
+            {{else}}
+              <li><a class="dropdown-item" href="/login">User Login</a></li>
+              <li><a class="dropdown-item" href="/signup">Signup</a></li>
+            {{/if}}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

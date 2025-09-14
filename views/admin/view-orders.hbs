@@ -1,0 +1,32 @@
+<!-- admin/view-orders.hbs -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="card shadow-lg border-0 rounded-3 overflow-hidden" style="background-color: white;">
+      <div class="card-body p-5">
+        <h3 class="mb-4 fw-bold text-primary">All Orders on foneKart</h3>
+        <table class="table align-middle text-center table-hover table-bordered" id="orders-table">
+          <thead class="table-primary">
+            <tr>
+              <th>Date</th>
+              <th>User</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each orders}}
+            <tr>
+              <td>{{this.date}}</td>
+              <td>{{this.userId}}</td>
+              <td>{{this.totalAmount}}</td>
+              <td>{{this.paymentMethod}}</td>
+              <td>{{this.status}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
